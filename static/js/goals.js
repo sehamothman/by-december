@@ -5,8 +5,11 @@ import { PICTURES } from './pictures.js';
 const late = ['fit', 'city', 'calm', 'art', 'books', 'plant'];
 export const PICTURE_NAMES = [...Object.keys(PICTURES).filter((n) => !late.includes(n)), ...late];
 
-/** Turns free text into up to 10 clean goals. */
-export const parseGoals = (t) =>
+/** The most goals that fit on one board. */
+export const MAX_GOALS = 27;
+
+/** Turns free text into clean goals. */
+export const parseGoals = (t, limit = MAX_GOALS) =>
   [
     ...new Set(
       t
@@ -26,7 +29,7 @@ export const parseGoals = (t) =>
         .filter(Boolean)
         .map((s) => s[0].toUpperCase() + s.slice(1)),
     ),
-  ].slice(0, 10);
+  ].slice(0, limit);
 
 /** Finds a picture for a goal, avoiding ones already on the board. */
 export const matchPicture = (goal, used = new Set()) => {

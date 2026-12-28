@@ -15,7 +15,7 @@ export function cleanState(raw) {
   const s = isMap(raw) ? raw : {};
   return {
     v: 3,
-    goals: typeof s.goals === 'string' ? s.goals.slice(0, 700) : EXAMPLE_GOALS,
+    goals: typeof s.goals === 'string' ? s.goals.slice(0, 1500) : EXAMPLE_GOALS,
     title: typeof s.title === 'string' ? s.title.slice(0, 40) : DEFAULT_TITLE,
     theme: Object.hasOwn(THEMES, s.theme) ? s.theme : 'sticker',
     size: Object.hasOwn(SIZES, s.size) ? s.size : 'poster',

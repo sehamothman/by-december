@@ -1,6 +1,6 @@
 /** Connects the form, the board and the buttons. */
 import { canvas, drawDoneBadge } from './canvas.js';
-import { parseGoals, PICTURE_NAMES } from './goals.js';
+import { MAX_GOALS, parseGoals, PICTURE_NAMES } from './goals.js';
 import { drawStickers } from './stickers.js';
 import * as store from './storage.js';
 import { SIZES, THEMES } from './themes.js';
@@ -83,10 +83,13 @@ function paintPage() {
       .querySelectorAll('button')
       .forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === value));
   }
+  const extra = parseGoals(state.goals, Infinity).length - MAX_GOALS;
   $('hint').textContent =
     state.goals === store.EXAMPLE_GOALS
       ? 'These are examples. Replace them with yours, separated by commas or new lines.'
-      : 'Separate goals with commas or new lines. Up to 10 fit on a board.';
+      : extra > 0
+        ? `Only the first ${MAX_GOALS} goals fit. ${extra} left off.`
+        : `Separate goals with commas or new lines. Up to ${MAX_GOALS} fit on a board.`;
 }
 
 function paintProgress() {

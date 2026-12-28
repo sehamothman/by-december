@@ -19,8 +19,8 @@ def clean_board(data):
     if not isinstance(data, dict):
         raise ValueError("The board must be a JSON object.")
     goals, title = data.get("goals"), data.get("title", "")
-    if not isinstance(goals, str) or not goals.strip() or len(goals) > 700:
-        raise ValueError("Goals must be 1 to 700 characters of text.")
+    if not isinstance(goals, str) or not goals.strip() or len(goals) > 1500:
+        raise ValueError("Goals must be 1 to 1500 characters of text.")
     if not isinstance(title, str) or len(title) > 40:
         raise ValueError("The title must be at most 40 characters of text.")
     if data.get("theme") not in THEMES or data.get("size") not in SIZES:

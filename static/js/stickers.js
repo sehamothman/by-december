@@ -96,7 +96,7 @@ const type = (txt, sty, w, h, max) => {
     add(b, B1[0], B1[1], F(B1[0]), 0);
     g.letterSpacing = '0px';
     const H = rows.reduce((s, x) => s + x.z * 1.06, 0);
-    if (z <= 18 || (ok && H <= h && n1 <= 1 && rows.length - n1 <= 2)) return { rows, H };
+    if (z <= 12 || (ok && H <= h && n1 <= 1 && rows.length - n1 <= 2)) return { rows, H };
   }
 };
 const F = (f) => (f == IT ? 1.15 : 1);
@@ -116,6 +116,13 @@ const rowsAt = (o, x, y, col) => {
 const spark = (x, y, r, c) => {
   g.fillStyle = c;
   g.fill(new Path2D(/d="([^"]+)"/.exec(star(x, y, r, c))[1]));
+};
+
+/** More goals get more columns, so stickers stay readable. */
+const columnsFor = (n, wide) => {
+  if (n < 2) return 1;
+  if (wide) return n > 18 ? 5 : n > 12 ? 4 : n > 4 ? 3 : 2;
+  return n > 21 ? 4 : n > 10 ? 3 : 2;
 };
 
 /** Draws the sticker poster. Returns the tiles, or null if a newer draw has started. */
@@ -158,8 +165,8 @@ export async function drawStickers({ state: st, theme, goals, size: z, random: r
       ? { x: m * 2 + hw, y: m, w: z.w - hw - m * 3, h: z.h - m * 2 }
       : { x: m, y: top, w: z.w - m * 2, h: z.h - top - m };
   const n = ord.length,
-    nc = n < 2 ? 1 : wide && n > 4 ? 3 : 2,
-    gp = z.w * (wide ? 0.02 : 0.035),
+    nc = columnsFor(n, wide),
+    gp = z.w * (wide ? 0.02 : 0.035) * (n > 10 ? 0.75 : 1),
     cw = (area.w - gp * (nc - 1)) / nc;
   const col = Array.from({ length: nc }, () => ({ h: 0, t: [] }));
   ord.forEach((t, i) => {

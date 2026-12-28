@@ -22,7 +22,7 @@ def test_board_can_be_shared_and_opened(client):
 
 
 @pytest.mark.parametrize("change", [
-    {"goals": ""}, {"goals": "x" * 701}, {"title": 5}, {"theme": "nope"}, {"theme": []},
+    {"goals": ""}, {"goals": "x" * 1501}, {"title": 5}, {"theme": "nope"}, {"theme": []},
     {"seed": True}, {"pick": []},
 ])
 def test_bad_boards_are_refused(client, change):
