@@ -14,5 +14,5 @@ A to-do list for the whole year.
 - Shares a board with a link
 
 ## Run it
-- 
+- https://bydecember.netlify.app/
 
